@@ -38,6 +38,32 @@
 
 ---
 
+### 后续追加 100 组肌肉运动与肌力计算库
+
+> [!TIP]
+> 如果此前只安装了**默认静态模式**，后续随时可以追加安装 **100 组经验证的 MuJoCo 肌肉运动与肌力/关节力矩计算库**（约 600 MB），无需重新克隆 BodyVista，也无需重新构建前端。
+
+#### 直接复制提示词给你的 AI Agent
+
+将下方提示词完整复制并发送给 **Claude Code、Codex、Cursor、Antigravity 或 Orca**：
+
+```text
+请为我现有的本地 BodyVista 工作区追加安装 Anatomy Director Skill 的可选 100 组肌肉运动与肌力计算库（约 600 MB）。
+请针对我现有的本地 BodyVista 工作区运行 `python <skill-dir>/scripts/setup.py --with-motion --skip-build`（保留现有静态 3D 解剖配置，跳过重新克隆和前端重建；若工作区位于自定义路径且未设置 `BODYVISTA_HOME`，请附带 `--target <dir>`）。
+安装并校验完成后，请通过 `anatomy_tool.py motion-forces --case dumbbell_curl_2kg --top 10 --json` 验证 `dumbbell_curl_2kg` 的肌肉受力数据，并渲染一张 `dumbbell_curl_2kg` 在 `phase: 0.5` 时的 `mode: "motion"` 3D 测试快照，最后将主要肌肉受力摘要、生成的 PNG 路径以及 http://127.0.0.1:4173/ 实时访问链接返回给我。
+```
+
+#### 一行手动 CLI 命令
+
+```bash
+python <skill-dir>/scripts/setup.py --with-motion --skip-build
+```
+
+- **幂等且跳过重建**：该命令完全幂等，直接复用现有的本地 BodyVista 仓库与已编译的 `dist/` 前端产物，跳过重新克隆与 `npm ci` / `npm run build`，仅下载并校验 100 组肌肉运动与肌力计算数据包（约 600 MB）并更新本地索引。
+- **自定义路径说明**：如果当初将 BodyVista 安装到了自定义目录（且终端未设置 `BODYVISTA_HOME`），请在命令中补充 `--target <dir>`（例如：`python <skill-dir>/scripts/setup.py --target "$HOME/.bodyvista-agent" --with-motion --skip-build`）。
+
+---
+
 ### 方式二：通过 `npx skills` CLI 安装
 
 1. 将 Skill 文件安装到对应的 Agent 环境：

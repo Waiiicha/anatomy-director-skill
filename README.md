@@ -38,6 +38,32 @@ After setup finishes, start the local director server on port 4173, and run an e
 
 ---
 
+### Adding the Optional 100-Case Muscle-Motion Pack Later
+
+> [!TIP]
+> Already installed **Default Static Mode** and want to unlock the **100 verified MuJoCo muscle-motion & force calculation cases** (~600 MB) later? You can append the motion pack at any time without re-cloning BodyVista or rebuilding the frontend.
+
+#### Copy-Paste Prompt for Your AI Agent
+
+Paste the prompt below directly into **Claude Code, Codex, Cursor, Antigravity, or Orca**:
+
+```text
+Please add the optional 100-case MuJoCo muscle-motion & force calculation pack (~600 MB) to my existing local BodyVista workspace for the Anatomy Director Skill.
+Run `python <skill-dir>/scripts/setup.py --with-motion --skip-build` against my existing local BodyVista workspace (preserving the existing static 3D anatomy setup, skipping re-cloning, and skipping the frontend rebuild; pass `--target <dir>` if my workspace is installed to a custom path outside `~/.bodyvista-agent` / `$BODYVISTA_HOME`).
+After installation finishes, verify `dumbbell_curl_2kg` muscle forces via `anatomy_tool.py motion-forces --case dumbbell_curl_2kg --top 10 --json`, and render a test `mode: "motion"` 3D snapshot of `dumbbell_curl_2kg` at `phase: 0.5`. Return the top muscle force summary, the rendered PNG path, and the live http://127.0.0.1:4173/ URL.
+```
+
+#### One-Line Manual CLI Command
+
+```bash
+python <skill-dir>/scripts/setup.py --with-motion --skip-build
+```
+
+- **Idempotent & skips rebuild**: Reuses your existing local BodyVista checkout and compiled `dist/` bundle — it skips re-cloning and skips `npm ci` / `npm run build`, downloading and verifying only the 100-case motion pack (~600 MB) and refreshing the local index.
+- **Custom workspace path**: If you installed BodyVista to a custom directory (and `BODYVISTA_HOME` is not set in your shell), add `--target <dir>` (for example, `python <skill-dir>/scripts/setup.py --target "$HOME/.bodyvista-agent" --with-motion --skip-build`).
+
+---
+
 ### Option 2: Install via `npx skills` CLI
 
 1. Install the skill files into your agent harness:
