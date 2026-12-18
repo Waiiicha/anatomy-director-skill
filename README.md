@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Anatomy Director Skill
 
 A standalone, MIT-licensed **Agent Skill** that gives AI coding and research agents programmatic control over a local, offline **3D Human Anatomy & Muscle-Motion Studio** powered by [FreedomIntelligence/BodyVista](https://github.com/FreedomIntelligence/BodyVista).
@@ -6,9 +8,152 @@ Instead of describing muscles, nerves, and joint mechanics in text alone, agents
 
 ---
 
+## Installation
+
+Setup has **two distinct layers**:
+
+1. **Skill files** (this repository: [SKILL.md](SKILL.md), [SETUP.md](SETUP.md), [references/scene-spec.md](references/scene-spec.md), `patches/`, `overlay/`, `scripts/setup.py`) — placed in your AI agent's skills directory so the agent knows how to search structures, compose `SceneSpec` JSON, and drive the viewport.
+2. **Local BodyVista engine** (initialized once via `python scripts/setup.py` into `~/.bodyvista-agent` or `$BODYVISTA_HOME`) — clones pinned upstream `FreedomIntelligence/BodyVista`, applies the minimal 3-hook patch, syncs `overlay/`, creates `<target>/.venv` with Playwright, builds the frontend bundle, and builds the local SQLite FTS5 index.
+
+### Installation Tiers
+
+| Tier | Command | Footprint & Time | Included Capabilities |
+|---|---|---|---|
+| **Default Static Mode** | `python scripts/setup.py` | ~30–60 s (no 600 MB download) | All **2,900 static 3D anatomical structures** across 12 body systems, `zh`/`en`/`ja` + fitness alias search, live browser WebSocket/SSE sync, and headless 1280×800 PNG rendering |
+| **Optional Motion Mode** | `python scripts/setup.py --with-motion` | +~600 MB optional download | Everything above **plus** the **100 verified MuJoCo muscle-motion & force calculation cases** (`search-motion`, `motion-forces`, and dynamic `mode: "motion"` replay). Idempotent — can be added later at any time. |
+
+**Prerequisites**: Git, Node.js 20+ (22.12+ recommended), Python 3.9+, and local Chrome or Edge *(optional, used for headless PNG rendering without downloading Chromium)*. See [SETUP.md](SETUP.md) for full options and troubleshooting.
+
+---
+
+### Option 1 (Recommended): Copy-Paste Prompt for Your AI Agent
+
+Paste the prompt below directly into **Claude Code, Codex, Cursor, Antigravity, or Orca**:
+
+```text
+Please install the Anatomy Director Skill from https://github.com/Waiiicha/anatomy-director-skill into my agent skills directory.
+Then follow SETUP.md in that skill directory to initialize the local BodyVista engine by running `python scripts/setup.py` (use the default static mode for now; note that `--with-motion` can be added later if I need the ~600 MB 100-case muscle-motion & force pack).
+After setup finishes, start the local director server on port 4173, and run an end-to-end verification test: render a clean 3D dissection of the left piriformis, left gluteus medius, and left sciatic nerve (hiding occluding superficial gluteus maximus and skin, with translucent skeleton context), and return both the rendered PNG path and the live http://127.0.0.1:4173/ URL.
+```
+
+---
+
+### Option 2: Install via `npx skills` CLI
+
+1. Install the skill files into your agent harness:
+
+   ```bash
+   npx skills add Waiiicha/anatomy-director-skill
+   ```
+
+2. Initialize the local BodyVista engine (replace `<skill-dir>` with the installed path, typically `~/.agents/skills/anatomy-director-skill` or `~/.claude/skills/anatomy-director-skill`):
+
+   ```bash
+   # Default static mode (~30-60 s, 2,900 3D structures)
+   python <skill-dir>/scripts/setup.py
+
+   # Optional: also install the ~600 MB 100-case muscle-motion & force pack
+   python <skill-dir>/scripts/setup.py --with-motion
+   ```
+
+3. Start the local director server (optional — agents will also auto-start it on demand):
+
+   ```bash
+   python ~/.bodyvista-agent/scripts/anatomy_tool.py serve --port 4173 --background
+   ```
+
+---
+
+### Option 3: Manual `git clone` Installation
+
+#### 1. Clone the skill files into your agent's skills directory
+
+| Agent / Harness | Target Skill Directory |
+|---|---|
+| **Claude Code** | `~/.claude/skills/anatomy-director-skill` |
+| **Universal / Antigravity / Cursor / `npx skills`** | `~/.agents/skills/anatomy-director-skill` |
+| **Codex** | `~/.codex/skills/anatomy-director-skill` |
+| **Orca Bot / Workspace** | `<bot-or-workspace>/skills/anatomy-director-skill` |
+
+Example (adjust the destination directory for your harness):
+
+```bash
+git clone https://github.com/Waiiicha/anatomy-director-skill.git ~/.agents/skills/anatomy-director-skill
+cd ~/.agents/skills/anatomy-director-skill
+```
+
+#### 2. Initialize the local BodyVista engine
+
+```bash
+# Default static mode (~30-60 s, installs into ~/.bodyvista-agent or $BODYVISTA_HOME)
+python scripts/setup.py
+
+# Optional: include the ~600 MB 100-case muscle-motion & force calculation pack
+python scripts/setup.py --with-motion
+```
+
+To customize the BodyVista engine location using `--target` / `BODYVISTA_HOME`:
+
+```bash
+# macOS / Linux
+export BODYVISTA_HOME="$HOME/.bodyvista-agent"
+python scripts/setup.py --target "$BODYVISTA_HOME"
+
+# Windows PowerShell
+$env:BODYVISTA_HOME = "$HOME\.bodyvista-agent"
+python scripts/setup.py --target "$env:BODYVISTA_HOME"
+```
+
+#### 3. Start the local director server
+
+```bash
+python ~/.bodyvista-agent/scripts/anatomy_tool.py serve --port 4173 --background
+```
+
+Open `http://127.0.0.1:4173/` in your browser to keep an interactive 3D viewport synced live with your agent.
+
+#### 4. Verify with natural-language prompts
+
+Try asking your agent:
+
+- *"Show a 3D dissection of the left piriformis, gluteus medius, and sciatic nerve from a posterior-left view, hiding gluteus maximus."*
+- *"Visualize the right rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis) over a translucent scapula and humerus."*
+- *(With `--with-motion`)* *"Compare the top active muscles and peak forces in a 2 kg dumbbell curl and render the biomechanics view."*
+
+---
+
+## Direct CLI Usage
+
+Once the local BodyVista engine is initialized, agents (or humans) can invoke `anatomy_tool.py` directly:
+
+```bash
+# Resolve exact structure IDs (Chinese, English, Japanese, and fitness aliases)
+python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "梨状肌" --side left --json
+python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "gluteus medius" --side left --json
+python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "sciatic nerve" --side left --json
+
+# Push a live dissection to open browser tabs on http://127.0.0.1:4173/
+python ~/.bodyvista-agent/scripts/anatomy_tool.py direct \
+  --spec '{"mode":"anatomy","focus_ids":["z_e01a17dc1047a0ba","z_252b39f05350ea70"],"role_colors":{"primary":{"ids":["z_e01a17dc1047a0ba"],"label":"Left Piriformis"},"nerve":{"ids":["z_252b39f05350ea70"],"label":"Left Sciatic Nerve"}},"hide_ids":["z_db4c9d48439b4b69"],"hide_systems":["skin"],"context_mode":"skeleton_translucent","camera":"posterior_left","caption":{"title":"Deep Left Hip: Piriformis & Sciatic Nerve"}}'
+
+# Render a clean 1280x800 PNG snapshot
+python ~/.bodyvista-agent/scripts/anatomy_tool.py render \
+  --spec '{"mode":"anatomy","focus_ids":["z_e01a17dc1047a0ba","z_252b39f05350ea70"],"role_colors":{"primary":{"ids":["z_e01a17dc1047a0ba"],"label":"Left Piriformis"},"nerve":{"ids":["z_252b39f05350ea70"],"label":"Left Sciatic Nerve"}},"hide_ids":["z_db4c9d48439b4b69"],"hide_systems":["skin"],"context_mode":"skeleton_translucent","camera":"posterior_left","caption":{"title":"Deep Left Hip: Piriformis & Sciatic Nerve"}}' \
+  --out tmp/piriformis_sciatic.png
+```
+
+With `--with-motion` installed, also query quantitative MuJoCo muscle forces and joint torques:
+
+```bash
+python ~/.bodyvista-agent/scripts/anatomy_tool.py search-motion --query "dumbbell curl" --json
+python ~/.bodyvista-agent/scripts/anatomy_tool.py motion-forces --case dumbbell_curl_2kg --top 10 --json
+```
+
+---
+
 ## Architecture
 
-This repository distributes **zero upstream BodyVista code, 3D meshes, textures, or release binaries**. Everything stays lightweight (~210 KB across 15 files) via a clean patch + overlay design:
+This repository distributes **zero upstream BodyVista code, 3D meshes, textures, or release binaries**. Everything stays lightweight (<250 KB) via a clean patch + overlay design:
 
 ```text
 anatomy-director-skill/
@@ -30,67 +175,18 @@ anatomy-director-skill/
 
 ### How It Works
 
-1. **Minimal Upstream Patch (`patches/bodyvista-hooks.patch`)**: Wires only 3 hook points into `FreedomIntelligence/BodyVista` pinned to verified commit `166c94b5f80bf371cba0295467427ed8c14edddf` (`src/main.js`, `src/muscle-workspace.js`, `.gitignore`). If a future BodyVista release shifts lines, `SETUP.md` includes a self-healing guide so any agent can re-wire the 3 hooks manually.
-2. **Staged Offline Installation**:
+1. **Minimal Upstream Patch ([patches/bodyvista-hooks.patch](patches/bodyvista-hooks.patch))**: Wires only 3 hook points into `FreedomIntelligence/BodyVista` pinned to verified commit `166c94b5f80bf371cba0295467427ed8c14edddf` (`src/main.js`, `src/muscle-workspace.js`, `.gitignore`). If a future BodyVista release shifts lines, [SETUP.md](SETUP.md) includes a self-healing guide so any agent can re-wire the 3 hooks manually.
+2. **Staged Offline Installation ([scripts/setup.py](scripts/setup.py))**:
    - **Default Static Mode (`python scripts/setup.py`)**: Clones pinned BodyVista, applies patch, syncs `overlay/`, creates `<target>/.venv` with `playwright`, builds `dist/` via Vite, and builds the SQLite FTS5 index for all **2,900 anatomical structures** (~30–60 s, no 600 MB download).
    - **Optional Motion Mode (`--with-motion`)**: Additionally runs upstream `tools/install-motion-lab.py --download` & `--check` to install the **100 verified MuJoCo muscle-motion cases** (~600 MB) for quantitative force/torque queries and dynamic replay.
 3. **Graceful Degradation**: Uses local Chrome or Microsoft Edge via `<target>/.venv` Playwright (avoiding a 300 MB browser download). If Playwright or a browser is absent, `search-structure`, `search-motion`, `serve`, `direct`, and reproducible `?director=...` links continue working cleanly while `render` returns a structured JSON hint.
 
 ---
 
-## Quick Start
-
-### 1. Install Into Local Workspace (Default Static Mode)
-
-```bash
-python scripts/setup.py
-```
-
-This sets up `~/.bodyvista-agent` (or `$BODYVISTA_HOME`, or `--target <dir>`). To include the optional 100-case muscle-motion pack (~600 MB):
-
-```bash
-python scripts/setup.py --with-motion
-```
-
-### 2. Start the Local Director Server
-
-```bash
-python ~/.bodyvista-agent/scripts/anatomy_tool.py serve --port 4173 --background
-```
-
-Open `http://127.0.0.1:4173/` in your browser to keep a live interactive 3D viewport synced with your agent.
-
-### 3. Search, Direct & Render
-
-```bash
-# Resolve exact structure IDs (Chinese, English, Japanese, and fitness aliases)
-python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "梨状肌" --side left --json
-python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "gluteus medius" --side left --json
-python ~/.bodyvista-agent/scripts/anatomy_tool.py search-structure --query "sciatic nerve" --side left --json
-
-# Push a live dissection to open browser tabs
-python ~/.bodyvista-agent/scripts/anatomy_tool.py direct \
-  --spec '{"mode":"anatomy","focus_ids":["z_e01a17dc1047a0ba","z_252b39f05350ea70"],"role_colors":{"primary":{"ids":["z_e01a17dc1047a0ba"],"label":"Left Piriformis"},"nerve":{"ids":["z_252b39f05350ea70"],"label":"Left Sciatic Nerve"}},"hide_ids":["z_db4c9d48439b4b69"],"hide_systems":["skin"],"context_mode":"skeleton_translucent","camera":"posterior_left","caption":{"title":"Deep Left Hip: Piriformis & Sciatic Nerve"}}'
-
-# Render a clean 1280x800 PNG snapshot
-python ~/.bodyvista-agent/scripts/anatomy_tool.py render \
-  --spec '{"mode":"anatomy","focus_ids":["z_e01a17dc1047a0ba","z_252b39f05350ea70"],"role_colors":{"primary":{"ids":["z_e01a17dc1047a0ba"],"label":"Left Piriformis"},"nerve":{"ids":["z_252b39f05350ea70"],"label":"Left Sciatic Nerve"}},"hide_ids":["z_db4c9d48439b4b69"],"hide_systems":["skin"],"context_mode":"skeleton_translucent","camera":"posterior_left","caption":{"title":"Deep Left Hip: Piriformis & Sciatic Nerve"}}' \
-  --out tmp/piriformis_sciatic.png
-```
-
-With `--with-motion` installed, also query quantitative MuJoCo muscle forces and joint torques:
-
-```bash
-python ~/.bodyvista-agent/scripts/anatomy_tool.py search-motion --query "dumbbell curl" --json
-python ~/.bodyvista-agent/scripts/anatomy_tool.py motion-forces --case dumbbell_curl_2kg --top 10 --json
-```
-
----
-
 ## Platform & Agent Compatibility
 
 - **Operating Systems**: Windows, macOS, and Linux (Python 3.9+, Node.js 20+, Git).
-- **Agent Harnesses**: Pure standard Agent Skill (`SKILL.md` + `SETUP.md` + `references/scene-spec.md` + CLI) — no MCP server required. Compatible with Claude Code, Codex, Cursor, Antigravity, Orca, OpenClaw, and any agent supporting skill directories.
+- **Agent Harnesses**: Pure standard Agent Skill ([SKILL.md](SKILL.md) + [SETUP.md](SETUP.md) + [references/scene-spec.md](references/scene-spec.md) + CLI) — no MCP server required. Compatible with Claude Code, Codex, Cursor, Antigravity, Orca, OpenClaw, and any agent supporting skill directories.
 
 ---
 
