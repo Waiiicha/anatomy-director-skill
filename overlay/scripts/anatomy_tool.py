@@ -1168,20 +1168,28 @@ def encode_spec_b64url(spec: dict[str, Any]) -> str:
     return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
 
 
+def _interactive_spec(spec: dict[str, Any]) -> dict[str, Any]:
+    """Return a shallow copy of spec normalized for interactive browser links/pushes."""
+    interactive = dict(spec)
+    interactive["clean_ui"] = False
+    return interactive
+
+
 def build_direct_url(spec: dict[str, Any], port: int = DEFAULT_PORT) -> str:
+    interactive = _interactive_spec(spec)
     params: dict[str, str] = {}
-    mode = spec.get("mode", "anatomy")
-    lang = spec.get("lang", "zh")
+    mode = interactive.get("mode", "anatomy")
+    lang = interactive.get("lang", "zh")
     if lang == "zh":
         params["lang"] = "zh-CN"
     elif lang in ("zh-CN", "en", "ja"):
         params["lang"] = lang
     if mode == "motion":
         params["workspace"] = "muscle-motion"
-        motion_cfg = spec.get("motion") or {}
+        motion_cfg = interactive.get("motion") or {}
         if motion_cfg.get("case_id"):
             params["case"] = str(motion_cfg["case_id"])
-    params["director"] = encode_spec_b64url(spec)
+    params["director"] = encode_spec_b64url(interactive)
     return f"http://127.0.0.1:{port}/?{urllib.parse.urlencode(params)}"
 
 
@@ -1277,6 +1285,7 @@ def cmd_serve(paths: HomePaths, port: int = DEFAULT_PORT, background: bool = Fal
 
 
 def cmd_direct(spec: dict[str, Any], port: int = DEFAULT_PORT) -> dict[str, Any]:
+    interactive = _interactive_spec(spec)
     health = check_server_health(port)
     if not health or not health.get("ok"):
         raise GracefulCLIError(
@@ -1284,7 +1293,7 @@ def cmd_direct(spec: dict[str, Any], port: int = DEFAULT_PORT) -> dict[str, Any]
                 "ok": False,
                 "error": "server_not_running",
                 "port": port,
-                "url": build_direct_url(spec, port=port),
+                "url": build_direct_url(interactive, port=port),
                 "message": (
                     f"Director server is not running on http://127.0.0.1:{port}. "
                     f"Run `python scripts/anatomy_tool.py serve --port {port} --background` first."
@@ -1293,13 +1302,13 @@ def cmd_direct(spec: dict[str, Any], port: int = DEFAULT_PORT) -> dict[str, Any]
         )
     req = urllib.request.Request(
         f"http://127.0.0.1:{port}/api/direct",
-        data=json.dumps(spec, ensure_ascii=False).encode("utf-8"),
+        data=json.dumps(interactive, ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type": "application/json; charset=utf-8"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=10.0) as resp:
         body = json.loads(resp.read().decode("utf-8"))
-    body["url"] = build_direct_url(spec, port=port)
+    body["url"] = build_direct_url(interactive, port=port)
     return body
 
 

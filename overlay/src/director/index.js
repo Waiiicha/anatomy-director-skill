@@ -377,12 +377,15 @@ export function installDirector(ctx) {
 
     const cleanUi = Boolean(spec.clean_ui);
     document.body.classList.toggle('director-clean-ui', cleanUi);
+    if (!cleanUi) {
+      document.body.classList.add('sidebar-collapsed');
+    }
 
     closeDental();
     closeOverlays();
     teardownMotion();
     exitMicro();
-    setTool('pan', false);
+    setTool('', false);
     const inspector = document.getElementById('inspector');
     if (inspector) inspector.hidden = true;
     const sliceBar = document.getElementById('slice-bar');

@@ -42,8 +42,7 @@ A `SceneSpec` is a declarative JSON object consumed identically by:
   "caption": {
     "title": "Deep Left Hip Dissection: Piriformis & Sciatic Nerve",
     "subtitle": "Superficial gluteus maximus hidden; translucent skeletal landmarks"
-  },
-  "clean_ui": true
+  }
 }
 ```
 
@@ -65,7 +64,7 @@ A `SceneSpec` is a declarative JSON object consumed identically by:
 | `clipping` | `{ axis, position } \| null` | `null` | Cross-section clipping plane: `axis` in `"sagittal" \| "coronal" \| "transverse"` (or `"x" \| "y" \| "z"`), `position` in `-1.0 .. +1.0`. |
 | `motion` | `{ case_id, phase?, playing?, observe_muscles?, display? } \| null` | `null` | Used only when `mode: "motion"` (requires `--with-motion`). |
 | `caption` | `string \| { title?, subtitle?, legend? } \| null` | `null` | Frosted-glass bottom-left overlay card. Auto-generates legend items from `role_colors` if `legend` is omitted. |
-| `clean_ui` | `boolean` | `false` | Hides BodyVista sidebars/toolbars so the 3D canvas fills 100% of the viewport. Always forced `true` during headless `render`. |
+| `clean_ui` | `boolean` | `false` | Defaults to `false` for interactive links (`?director=...`) and live `direct` sync (collapsing the sidebar natively while keeping BodyVista controls and the sidebar toggle accessible). Automatically forced `true` only during headless `render` snapshots so the 3D canvas fills 100% of the viewport. |
 
 ---
 
@@ -138,8 +137,7 @@ Requires the optional 100-case offline muscle-motion pack (`python scripts/setup
   "caption": {
     "title": "Dumbbell Biceps Curl (2 kg) — Mid-Range Peak Torque",
     "subtitle": "Phase 0.50 · MuJoCo anatomical surface replay"
-  },
-  "clean_ui": true
+  }
 }
 ```
 
