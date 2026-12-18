@@ -1,0 +1,78 @@
+diff --git a/.gitignore b/.gitignore
+index 8ebcd53..483b25d 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -14,3 +14,8 @@ experiments/body-lab/motion-cache/
+ experiments/body-lab/candidates/library-refresh-20261106/runs/
+ experiments/body-lab/candidates/library-refresh-20261106/batch.lock
+ .ruff_cache/
++
++# Local SQLite FTS5 anatomy index and verification/render outputs
++scripts/.anatomy_index.db
++scripts/.anatomy_index.db-*
++tmp/
+diff --git a/src/main.js b/src/main.js
+index 98c2aa2..b51d773 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -10,7 +10,8 @@ import './view-navigation.css';
+ import './visual-system.css';
+ import {AtlasCamera, setupViewNavigation} from './view-navigation.js';
+ import {setupInteraction} from './interaction.js';
+-import {t, translateDOM, initLanguage, registerNames, getLanguage, partName, setText, formatDate} from './i18n.js';
++import {t, translateDOM, initLanguage, registerNames, getLanguage, setLanguage, partName, setText, formatDate} from './i18n.js';
++import {installDirector} from './director/index.js';
+ import { copy, AnatomyHistory, appearance, isJoint, searchParts, validateView } from './state.js';
+ import catalog from '../catalog.json';
+ import content from './content.json';
+@@ -24,6 +25,7 @@ const $=id=>document.getElementById(id);
+ const parts=catalog.parts.map(part=>({...part,japanese:partName(part,'ja')}));
+ registerNames(parts);
+ let interaction = null;
++let director = null;
+ const partMap=new Map(parts.map(p=>[p.id,p])),systems=new Map(catalog.systems.map(s=>[s.id,s]));
+ const entries=new Map(),loaded=new Map(),history=new AnatomyHistory(20),loader=new GLTFLoader();
+ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+@@ -212,6 +214,7 @@ function applyVisibility(){
+  $('selection-tray').hidden=!state.selected.length||!!state.micro;setText($('selection-count'),'已选 '+state.selected.length);
+  for(const row of $('layers').children){row.hidden=state.region!=='all'&&!parts.some(p=>p.regions?.includes(state.region)&&(row.dataset.system==='joints'?isJoint(p):p.systems.includes(row.dataset.system)&&!(row.dataset.system==='skeletal'&&isJoint(p))));const level=row.dataset.system==='joints'?state.joints??state.layers.skeletal:state.layers[row.dataset.system]||0;row.classList.toggle('inactive',!level);row.querySelectorAll('.layer-bar').forEach((b,i)=>{b.classList.toggle('on',i===level);b.setAttribute('aria-pressed',String(i===level));});row.querySelector('[data-delta="-1"]').disabled=!level;row.querySelector('[data-delta="1"]').disabled=level===3;}
+  $('region').value=state.region;$('axis').value=state.axis;$('section').value=state.section;$('explode').value=state.explode;
++ director?.reapplyMaterials();
+  updateSection();motion?.captureMaterialBase();renderLabels();
+ }
+ function boxFor(ids){const b=new THREE.Box3();for(const e of entries.values())if((ids?.length?ids.includes(e.part.id):e.group.visible))b.union(e.box.clone().translate(e.offset));return b;}
+@@ -841,7 +844,7 @@ function resumeAtlas(){
+   }).finally(()=>{atlasStartup=null;});
+  }
+ }
+-setupMuscleWorkspace({
++const muscleWorkspace=setupMuscleWorkspace({
+  closeNavigation:interaction.closeNavigation,
+  onChange(open){
+   if(open){closeDental();renderer.setAnimationLoop(null);}
+@@ -849,6 +852,15 @@ setupMuscleWorkspace({
+   interaction.sync();
+  }
+ });
++director=installDirector({
++ THREE,scene,camera,controls,renderer,partMap,systems,entries,
++ getState:()=>state,
++ setState:next=>{state=next;},
++ ensure,loadDetail,applyVisibility,updateSection,frameBox,boxFor,resize,
++ teardownMotion,exitMicro,closeOverlays,closeDental,setTool,
++ setLanguage,getLanguage,renderLabels,blankLayers,initialLayers,
++ applyMuscleLocation:muscleWorkspace.applyLocation
++});
+ if(!document.body.hasAttribute('data-muscle-workspace'))resumeAtlas();
+ 
+ /* Workspace controls and original line icons for the full-body Atlas. */
+diff --git a/src/muscle-workspace.js b/src/muscle-workspace.js
+index c7b6eb6..9bb5f25 100644
+--- a/src/muscle-workspace.js
++++ b/src/muscle-workspace.js
+@@ -107,4 +107,5 @@ export function setupMuscleWorkspace({onChange, closeNavigation}) {
+   });
+   document.addEventListener('atlas:language', syncLanguage);
+   applyLocation();
++  return { applyLocation };
+ }

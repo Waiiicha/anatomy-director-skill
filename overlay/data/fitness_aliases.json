@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "description": "Chinese and English fitness/rehab terminology mapped to exact BodyVista catalog.json structure IDs (with L/R side preservation) and v1.3.0 muscle-motion case IDs.",
+  "structures": {
+    "gluteus_maximus": {
+      "label_zh": "臀大肌",
+      "label_en": "Gluteus Maximus",
+      "aliases": ["臀大肌", "大臀肌", "臀部", "屁股", "gluteus maximus", "glute max", "glutes"],
+      "category": "hip_glute",
+      "left": ["z_db4c9d48439b4b69"],
+      "right": ["z_98e8733790d12de7"],
+      "midline": []
+    },
+    "gluteus_medius": {
+      "label_zh": "臀中肌",
+      "label_en": "Gluteus Medius",
+      "aliases": ["臀中肌", "中臀肌", "gluteus medius", "glute med", "glute medius"],
+      "category": "hip_glute",
+      "left": ["z_98cfd2e473952973"],
+      "right": ["z_cc11824f98a0b004"],
+      "midline": []
+    },
+    "gluteus_minimus": {
+      "label_zh": "臀小肌",
+      "label_en": "Gluteus Minimus",
+      "aliases": ["臀小肌", "小臀肌", "gluteus minimus", "glute min", "glute minimus"],
+      "category": "hip_glute",
+      "left": ["z_021b26190ea69b26"],
+      "right": ["z_5b406d40c187e82d"],
+      "midline": []
+    },
+    "piriformis": {
+      "label_zh": "梨状肌",
+      "label_en": "Piriformis",
+      "aliases": ["梨状肌", "梨状肌综合征", "piriformis", "piriformis muscle"],
+      "category": "hip_glute",
+      "left": ["z_e01a17dc1047a0ba"],
+      "right": ["z_32a071677e353630"],
+      "midline": []
+    },
+    "sciatic_nerve": {
+      "label_zh": "坐骨神经",
+      "label_en": "Sciatic Nerve",
+      "aliases": ["坐骨神经", "坐骨神经痛", "sciatic nerve", "sciatica"],
+      "category": "nerve",
+      "left": ["z_252b39f05350ea70"],
+      "right": ["z_c85282deea82f19d"],
+      "midline": []
+    },
+    "erector_spinae": {
+      "label_zh": "竖脊肌",
+      "label_en": "Erector Spinae",
+      "aliases": ["竖脊肌", "脊柱竖肌", "下背肌", "髂肋肌", "最长肌", "棘肌", "erector spinae", "iliocostalis", "longissimus", "spinalis"],
+      "category": "spine_core",
+      "left": [
+        "z_aaf2d09625d4ebd2",
+        "z_324ebc574d790d5f",
+        "z_b57bdaf590761d56",
+        "z_75e184db2f932df9",
+        "z_03f22370733bff88",
+        "z_99f2d3d83068c679",
+        "z_82c25d53b10b537b",
+        "z_ad194d5f032cf5a8"
+      ],
+      "right": [
+        "z_25db3825fa42a055",
+        "z_b4bec7145684fd88",
+        "z_07e8fccea637a8f9",
+        "z_f08db2401b5ac3a4",
+        "z_aa2dad20c9fea84a",
+        "z_c2666971286785cf",
+        "z_f209b2bc0b38a794",
+        "z_a113e29caa5af3c9",
+        "z_1bb56769e28e7a87"
+      ],
+      "midline": ["z_ad4d8464ab415080"]
+    },
+    "multifidus": {
+      "label_zh": "多裂肌",
+      "label_en": "Multifidus",
+      "aliases": ["多裂肌", "腰多裂肌", "胸多裂肌", "颈多裂肌", "multifidus", "lumbar multifidus"],
+      "category": "spine_core",
+      "left": ["z_116a0a2ac09b6a31", "z_5b0c21f69dc4df9b", "z_4181c89ecc3abf6d"],
+      "right": ["z_ca0bbafaf771786e", "z_e388be4301039128", "z_1ce5f83b20f135cb"],
+      "midline": []
+    },
+    "quadratus_lumborum": {
+      "label_zh": "腰方肌",
+      "label_en": "Quadratus Lumborum",
+      "aliases": ["腰方肌", "QL", "quadratus lumborum", "ql muscle"],
+      "category": "spine_core",
+      "left": ["z_10d019f9d6d60f0e"],
+      "right": ["z_0dd9276e9e8748ec"],
+      "midline": []
+    },
+    "iliopsoas": {
+      "label_zh": "髂腰肌",
+      "label_en": "Iliopsoas",
+      "aliases": ["髂腰肌", "腰大肌", "髂肌", "屈髋肌", "iliopsoas", "psoas major", "iliacus", "hip flexor"],
+      "category": "hip_glute",
+      "left": ["z_2b1ab0ddc94089f3", "z_dcb37970a81f60dc"],
+      "right": ["z_c4d8dae87a854730", "z_8ddf23fc92a15481"],
+      "midline": []
+    },
+    "quadriceps": {
+      "label_zh": "股四头肌",
+      "label_en": "Quadriceps Femoris",
+      "aliases": ["股四头肌", "股四", "大腿前侧", "quadriceps", "quads", "quadriceps femoris"],
+      "category": "thigh",
+      "left": ["z_1ad68c891597b4cc", "z_02106c69e9423f81", "z_5af4352e248a08f1", "z_29c1c959ded665cb"],
+      "right": ["z_fc1ad71e9ef52757", "z_5657d251c01868c8", "z_c1d5b9fd34eeb9fa", "z_8459e75e32bc2b07"],
+      "midline": []
+    },
+    "rectus_femoris": {
+      "label_zh": "股直肌",
+      "label_en": "Rectus Femoris",
+      "aliases": ["股直肌", "rectus femoris"],
+      "category": "thigh",
+      "left": ["z_1ad68c891597b4cc"],
+      "right": ["z_fc1ad71e9ef52757"],
+      "midline": []
+    },
+    "vastus_lateralis": {
+      "label_zh": "股外侧肌",
+      "label_en": "Vastus Lateralis",
+      "aliases": ["股外侧肌", "vastus lateralis"],
+      "category": "thigh",
+      "left": ["z_02106c69e9423f81"],
+      "right": ["z_5657d251c01868c8"],
+      "midline": []
+    },
+    "vastus_medialis": {
+      "label_zh": "股内侧肌",
+      "label_en": "Vastus Medialis",
+      "aliases": ["股内侧肌", "VMO", "vastus medialis", "vmo"],
+      "category": "thigh",
+      "left": ["z_5af4352e248a08f1"],
+      "right": ["z_c1d5b9fd34eeb9fa"],
+      "midline": []
+    },
+    "vastus_intermedius": {
+      "label_zh": "股中间肌",
+      "label_en": "Vastus Intermedius",
+      "aliases": ["股中间肌", "vastus intermedius"],
+      "category": "thigh",
+      "left": ["z_29c1c959ded665cb"],
+      "right": ["z_8459e75e32bc2b07"],
+      "midline": []
+    },
+    "hamstrings": {
+      "label_zh": "腘绳肌",
+      "label_en": "Hamstrings",
+      "aliases": ["腘绳肌", "大腿后侧", "后链", "hamstrings", "hamstring"],
+      "category": "thigh",
+      "left": ["z_4c03c18e26d3bb8c", "z_8545551153bb563e", "z_bf84fa47e06478a1", "z_f3b2f018a1742028"],
+      "right": ["z_abed6255478a7ca9", "z_584140037c07cc84", "z_f75c91427175bd6b", "z_5e4bf6073f8713d1"],
+      "midline": []
+    },
+    "biceps_femoris": {
+      "label_zh": "股二头肌",
+      "label_en": "Biceps Femoris",
+      "aliases": ["股二头肌", "股二头肌长头", "股二头肌短头", "biceps femoris"],
+      "category": "thigh",
+      "left": ["z_4c03c18e26d3bb8c", "z_8545551153bb563e"],
+      "right": ["z_abed6255478a7ca9", "z_584140037c07cc84"],
+      "midline": []
+    },
+    "semitendinosus": {
+      "label_zh": "半腱肌",
+      "label_en": "Semitendinosus",
+      "aliases": ["半腱肌", "semitendinosus"],
+      "category": "thigh",
+      "left": ["z_bf84fa47e06478a1"],
+      "right": ["z_f75c91427175bd6b"],
+      "midline": []
+    },
+    "semimembranosus": {
+      "label_zh": "半膜肌",
+      "label_en": "Semimembranosus",
+      "aliases": ["半膜肌", "semimembranosus"],
+      "category": "thigh",
+      "left": ["z_f3b2f018a1742028"],
+      "right": ["z_5e4bf6073f8713d1"],
+      "midline": []
+    },
+    "adductors": {
+      "label_zh": "内收肌群",
+      "label_en": "Hip Adductors",
+      "aliases": ["内收肌群", "内收肌", "大腿内侧", "大收肌", "长收肌", "短收肌", "股薄肌", "耻骨肌", "adductors", "adductor group", "adductor magnus", "adductor longus", "adductor brevis"],
+      "category": "thigh",
+      "left": ["z_9b14ad7808bb5f58", "z_0f672365ac7a75ad", "z_712c14ff27e71785", "z_a88fde0fa128611a", "z_ca854ecababae8ca"],
+      "right": ["z_4f5ac4fa86d6853a", "z_ec80bdf0e3a941cf", "z_aedcebca63c888c1", "z_5c744deccf6d9d94", "z_67587a3f80f0a97a"],
+      "midline": []
+    },
+    "pectoralis_major": {
+      "label_zh": "胸大肌",
+      "label_en": "Pectoralis Major",
+      "aliases": ["胸大肌", "胸肌", "上胸", "中胸", "下胸", "pectoralis major", "pecs", "chest"],
+      "category": "chest_back",
+      "left": ["z_3c0a9b09661fd76b", "z_ef066e3635be03f5", "z_2b3e1cd7bf55f6d1"],
+      "right": ["z_9ac365e0905b0b22", "z_33f3d0951bf3f448", "z_5b6bc3c090d774ce"],
+      "midline": []
+    },
+    "pectoralis_minor": {
+      "label_zh": "胸小肌",
+      "label_en": "Pectoralis Minor",
+      "aliases": ["胸小肌", "pectoralis minor", "pec minor"],
+      "category": "chest_back",
+      "left": ["z_935561d80ec47dbf"],
+      "right": ["z_f8d79b4464c32d0a"],
+      "midline": []
+    },
+    "latissimus_dorsi": {
+      "label_zh": "背阔肌",
+      "label_en": "Latissimus Dorsi",
+      "aliases": ["背阔肌", "阔背肌", "latissimus dorsi", "lats"],
+      "category": "chest_back",
+      "left": ["z_9f9ffda6d5eaf615"],
+      "right": ["z_bc7dbad5f9689a32"],
+      "midline": []
+    },
+    "trapezius": {
+      "label_zh": "斜方肌",
+      "label_en": "Trapezius",
+      "aliases": ["斜方肌", "上斜方", "中斜方", "下斜方", "trapezius", "traps"],
+      "category": "chest_back",
+      "left": ["z_6b8257bf0a5d5417", "z_053d1ef6d803efae", "z_03d11aa52a6f3696"],
+      "right": ["z_2ba0b1feac685b30", "z_a8729a66ef535593", "z_70cdd4466a0d05c8"],
+      "midline": []
+    },
+    "rhomboids": {
+      "label_zh": "菱形肌",
+      "label_en": "Rhomboids",
+      "aliases": ["菱形肌", "大菱形肌", "小菱形肌", "rhomboid", "rhomboids", "rhomboid major", "rhomboid minor"],
+      "category": "chest_back",
+      "left": ["z_9279372acee2df92", "z_52dfd085df8489d5"],
+      "right": ["z_8d4c18e9bb505a19", "z_2dc23802e8ed070a"],
+      "midline": []
+    },
+    "serratus_anterior": {
+      "label_zh": "前锯肌",
+      "label_en": "Serratus Anterior",
+      "aliases": ["前锯肌", "锯肌", "serratus anterior"],
+      "category": "chest_back",
+      "left": ["z_a7d56735891ac88f"],
+      "right": ["z_08403f159fbf29bd"],
+      "midline": []
+    },
+    "deltoid": {
+      "label_zh": "三角肌",
+      "label_en": "Deltoid",
+      "aliases": ["三角肌", "肩部", "三角肌前束", "三角肌中束", "三角肌后束", "deltoid", "delts", "shoulder"],
+      "category": "shoulder_rotator",
+      "left": ["z_50e681ac8f51247f", "z_b74d57488cede4ef", "z_0378b861a51baf95"],
+      "right": ["z_bc88f0f42d616eeb", "z_dfbfb91949824f13", "z_3d3652cd3db07f18"],
+      "midline": []
+    },
+    "supraspinatus": {
+      "label_zh": "冈上肌",
+      "label_en": "Supraspinatus",
+      "aliases": ["冈上肌", "肩袖", "supraspinatus"],
+      "category": "shoulder_rotator",
+      "left": ["z_0425424460a59648"],
+      "right": ["z_01cb75938da65be0"],
+      "midline": []
+    },
+    "infraspinatus": {
+      "label_zh": "冈下肌",
+      "label_en": "Infraspinatus",
+      "aliases": ["冈下肌", "肩袖", "infraspinatus"],
+      "category": "shoulder_rotator",
+      "left": ["z_87ff24e3a85dbdcc"],
+      "right": ["z_3eade513dbf4cded"],
+      "midline": []
+    },
+    "subscapularis": {
+      "label_zh": "肩胛下肌",
+      "label_en": "Subscapularis",
+      "aliases": ["肩胛下肌", "肩袖", "subscapularis"],
+      "category": "shoulder_rotator",
+      "left": ["z_84c7d3654da90988"],
+      "right": ["z_bb19dc35992bc59a"],
+      "midline": []
+    },
+    "teres_minor": {
+      "label_zh": "小圆肌",
+      "label_en": "Teres Minor",
+      "aliases": ["小圆肌", "肩袖", "teres minor"],
+      "category": "shoulder_rotator",
+      "left": ["z_a9f9cad10f26f863"],
+      "right": ["z_fd5c02294b475427"],
+      "midline": []
+    },
+    "rotator_cuff": {
+      "label_zh": "肩袖肌群",
+      "label_en": "Rotator Cuff",
+      "aliases": ["肩袖肌群", "肩袖", "rotator cuff"],
+      "category": "shoulder_rotator",
+      "left": ["z_0425424460a59648", "z_87ff24e3a85dbdcc", "z_a9f9cad10f26f863", "z_84c7d3654da90988"],
+      "right": ["z_01cb75938da65be0", "z_3eade513dbf4cded", "z_fd5c02294b475427", "z_bb19dc35992bc59a"],
+      "midline": []
+    },
+    "biceps_brachii": {
+      "label_zh": "肱二头肌",
+      "label_en": "Biceps Brachii",
+      "aliases": ["肱二头肌", "二头肌", "二头", "biceps brachii", "biceps"],
+      "category": "arm",
+      "left": ["z_e51b14c43b3ffe09", "z_9324b86ccce8a729"],
+      "right": ["z_9c0235353a40cca2", "z_b13d4b0e56fad4b1"],
+      "midline": []
+    },
+    "brachialis": {
+      "label_zh": "肱肌",
+      "label_en": "Brachialis",
+      "aliases": ["肱肌", "brachialis"],
+      "category": "arm",
+      "left": ["z_51cf66ea75e48778"],
+      "right": ["z_96ab3ac3accfa505"],
+      "midline": []
+    },
+    "triceps_brachii": {
+      "label_zh": "肱三头肌",
+      "label_en": "Triceps Brachii",
+      "aliases": ["肱三头肌", "三头肌", "三头", "triceps brachii", "triceps"],
+      "category": "arm",
+      "left": ["z_13175c41cad935e0", "z_71505881f936b223", "z_f0a2b9e97a614a23"],
+      "right": ["z_2b9227516bdcec60", "z_8969933cb597044f", "z_57697192a9eac6bf"],
+      "midline": []
+    },
+    "brachioradialis": {
+      "label_zh": "肱桡肌",
+      "label_en": "Brachioradialis",
+      "aliases": ["肱桡肌", "前臂屈肌", "brachioradialis"],
+      "category": "arm",
+      "left": ["z_5071375025581f20"],
+      "right": ["z_2d3c7dfd5f1b9230"],
+      "midline": []
+    },
+    "gastrocnemius": {
+      "label_zh": "腓肠肌",
+      "label_en": "Gastrocnemius",
+      "aliases": ["腓肠肌", "小腿肌", "gastrocnemius", "calves"],
+      "category": "lower_leg",
+      "left": ["z_653a39515c39fe94", "z_a5d8eb10a862e1fc"],
+      "right": ["z_086ab68959e8d137", "z_870e0dfdb503e26d"],
+      "midline": []
+    },
+    "soleus": {
+      "label_zh": "比目鱼肌",
+      "label_en": "Soleus",
+      "aliases": ["比目鱼肌", "小腿深层", "soleus"],
+      "category": "lower_leg",
+      "left": ["z_d82b0f2604b24938"],
+      "right": ["z_b922e9cb9d40db83"],
+      "midline": []
+    },
+    "tibialis_anterior": {
+      "label_zh": "胫骨前肌",
+      "label_en": "Tibialis Anterior",
+      "aliases": ["胫骨前肌", "胫前肌", "tibialis anterior"],
+      "category": "lower_leg",
+      "left": ["z_46efa603e87c8f46"],
+      "right": ["z_60d4548da007dbb5"],
+      "midline": []
+    },
+    "rectus_abdominis": {
+      "label_zh": "腹直肌",
+      "label_en": "Rectus Abdominis",
+      "aliases": ["腹直肌", "腹肌", "核心", "rectus abdominis", "abs"],
+      "category": "spine_core",
+      "left": ["z_a45e813cd3661ae2"],
+      "right": ["z_f8e80e0f249b354b"],
+      "midline": []
+    },
+    "obliques": {
+      "label_zh": "腹斜肌",
+      "label_en": "Abdominal Obliques",
+      "aliases": ["腹斜肌", "腹外斜肌", "腹内斜肌", "obliques", "external oblique", "internal oblique"],
+      "category": "spine_core",
+      "left": ["z_a37e0a05a2d2d3a8", "z_6ac5907565676c23"],
+      "right": ["z_a0399c244657672b", "z_11e8ab43abc3b11f"],
+      "midline": []
+    },
+    "transversus_abdominis": {
+      "label_zh": "腹横肌",
+      "label_en": "Transversus Abdominis",
+      "aliases": ["腹横肌", "深层核心", "transversus abdominis", "tva"],
+      "category": "spine_core",
+      "left": ["z_0f462c8829a0fefd"],
+      "right": ["z_67d5878d84fa0601"],
+      "midline": []
+    },
+    "lumbar_spine": {
+      "label_zh": "腰椎",
+      "label_en": "Lumbar Spine (L1-L5)",
+      "aliases": ["腰椎", "腰椎L1-L5", "lumbar spine", "lumbar vertebrae", "l1", "l2", "l3", "l4", "l5"],
+      "category": "bone_landmark",
+      "left": [],
+      "right": [],
+      "midline": ["z_a268f2cafbd46c75", "z_383d4717457a611b", "z_50d6b6d1e9bdaec2", "z_9b3e08dcf3827b70", "z_cfb0a2a0fed8f03f"]
+    },
+    "pelvis": {
+      "label_zh": "骨盆",
+      "label_en": "Pelvis",
+      "aliases": ["骨盆", "髋骨", "骶骨", "pelvis", "hip bone", "sacrum"],
+      "category": "bone_landmark",
+      "left": ["z_5904807f8c7d2c23"],
+      "right": ["z_43545666d4943509"],
+      "midline": ["z_2c9db76f390d9736", "z_fc72af7213568880", "z_6d585f12856d6f0e"]
+    },
+    "femur": {
+      "label_zh": "股骨",
+      "label_en": "Femur",
+      "aliases": ["股骨", "大腿骨", "femur", "thigh bone"],
+      "category": "bone_landmark",
+      "left": ["z_b9d73c3c84a7f62d"],
+      "right": ["z_ebb15e1f4911a807"],
+      "midline": []
+    },
+    "scapula": {
+      "label_zh": "肩胛骨",
+      "label_en": "Scapula",
+      "aliases": ["肩胛骨", "scapula", "shoulder blade"],
+      "category": "bone_landmark",
+      "left": ["z_82c423a2d9629a59"],
+      "right": ["z_cdbfb237d6bba5c9"],
+      "midline": []
+    },
+    "humerus": {
+      "label_zh": "肱骨",
+      "label_en": "Humerus",
+      "aliases": ["肱骨", "上臂骨", "humerus"],
+      "category": "bone_landmark",
+      "left": ["z_392caa1c00b14e39"],
+      "right": ["z_bcf4932a02405a07"],
+      "midline": []
+    }
+  },
+  "lifts": {
+    "squat": {
+      "label_zh": "深蹲",
+      "label_en": "Squat",
+      "aliases": ["深蹲", "杠铃深蹲", "高脚杯深蹲", "徒手深蹲", "squat", "back squat", "front squat"],
+      "primary": ["quadriceps", "gluteus_maximus"],
+      "synergist": ["adductors", "hamstrings", "soleus", "gastrocnemius"],
+      "stabilizer": ["erector_spinae", "multifidus", "gluteus_medius", "transversus_abdominis"],
+      "bone_ref": ["pelvis", "femur", "lumbar_spine"],
+      "motion_case_ids": ["knee_extension", "seated_alternate_extend", "hip_knee_pedal", "leg_lift_fold"]
+    },
+    "deadlift": {
+      "label_zh": "硬拉",
+      "label_en": "Deadlift",
+      "aliases": ["硬拉", "传统硬拉", "罗马尼亚硬拉", "RDL", "deadlift", "romanian deadlift", "rdl"],
+      "primary": ["gluteus_maximus", "hamstrings", "erector_spinae"],
+      "synergist": ["adductors", "quadriceps", "trapezius", "latissimus_dorsi"],
+      "stabilizer": ["multifidus", "quadratus_lumborum", "transversus_abdominis", "gluteus_medius"],
+      "bone_ref": ["pelvis", "lumbar_spine", "femur"],
+      "motion_case_ids": ["hip_pendulum", "straight_leg_lift", "lumbar_side_bend", "heel_draw"]
+    },
+    "bench_press": {
+      "label_zh": "卧推",
+      "label_en": "Bench Press",
+      "aliases": ["卧推", "平板卧推", "哑铃卧推", "上斜卧推", "bench press", "chest press"],
+      "primary": ["pectoralis_major", "triceps_brachii"],
+      "synergist": ["deltoid", "serratus_anterior"],
+      "stabilizer": ["rotator_cuff", "latissimus_dorsi", "trapezius"],
+      "bone_ref": ["humerus", "scapula"],
+      "motion_case_ids": ["db_reach_retract", "turn_chest_and_extend", "fan_bent_arms", "db_extend_bent_arm"]
+    },
+    "row": {
+      "label_zh": "划船",
+      "label_en": "Row",
+      "aliases": ["划船", "杠铃划船", "哑铃划船", "坐姿划船", "row", "bent-over row", "dumbbell row", "cable row"],
+      "primary": ["latissimus_dorsi", "trapezius", "rhomboids"],
+      "synergist": ["deltoid", "biceps_brachii", "brachialis", "brachioradialis"],
+      "stabilizer": ["erector_spinae", "rotator_cuff", "multifidus"],
+      "bone_ref": ["scapula", "humerus", "lumbar_spine"],
+      "motion_case_ids": ["db_reach_retract", "raised_sweep", "db_bent_elbow_shoulder_turn", "dumbbell_bent_sweep"]
+    },
+    "overhead_press": {
+      "label_zh": "推举",
+      "label_en": "Overhead Press",
+      "aliases": ["推举", "肩推", "哑铃推举", "杠铃推举", "过头推举", "overhead press", "shoulder press", "ohp"],
+      "primary": ["deltoid", "triceps_brachii"],
+      "synergist": ["pectoralis_major", "trapezius", "serratus_anterior"],
+      "stabilizer": ["rotator_cuff", "rectus_abdominis", "erector_spinae"],
+      "bone_ref": ["scapula", "humerus"],
+      "motion_case_ids": ["stand_lift_dumbbell", "standing_diagonal_raise", "db_bilateral_front_raise", "side_elbow_unfold"]
+    },
+    "dumbbell_curl": {
+      "label_zh": "哑铃弯举",
+      "label_en": "Dumbbell Bicep Curl",
+      "aliases": ["哑铃弯举", "二头弯举", "弯举", "肱二头肌弯举", "dumbbell curl", "bicep curl", "curl"],
+      "primary": ["biceps_brachii", "brachialis"],
+      "synergist": ["brachioradialis"],
+      "stabilizer": ["deltoid", "rotator_cuff"],
+      "bone_ref": ["humerus"],
+      "motion_case_ids": [
+        "dumbbell_curl_2kg",
+        "dumbbell_left_curl_1kg",
+        "dumbbell_bilateral_2kg",
+        "db_alternating_curls",
+        "db_partial_then_full_curl",
+        "db_curl_then_turn"
+      ]
+    },
+    "lateral_raise": {
+      "label_zh": "侧平举",
+      "label_en": "Lateral Raise",
+      "aliases": ["侧平举", "哑铃侧平举", "侧举", "飞鸟侧平举", "lateral raise", "side raise", "dumbbell lateral raise"],
+      "primary": ["deltoid", "supraspinatus"],
+      "synergist": ["trapezius", "serratus_anterior"],
+      "stabilizer": ["rotator_cuff", "erector_spinae"],
+      "bone_ref": ["scapula", "humerus"],
+      "motion_case_ids": ["db_side_raise", "open_arms_low", "standing_diagonal_raise", "db_diagonal_descent"]
+    },
+    "front_raise": {
+      "label_zh": "前平举",
+      "label_en": "Front Raise",
+      "aliases": ["前平举", "哑铃前平举", "front raise", "dumbbell front raise"],
+      "primary": ["deltoid", "pectoralis_major"],
+      "synergist": ["serratus_anterior", "biceps_brachii"],
+      "stabilizer": ["rotator_cuff", "rectus_abdominis"],
+      "bone_ref": ["scapula", "humerus"],
+      "motion_case_ids": ["db_bilateral_front_raise", "db_curl_and_opposite_raise", "arm_raise"]
+    },
+    "hip_abduction": {
+      "label_zh": "髋外展",
+      "label_en": "Hip Abduction",
+      "aliases": ["髋外展", "侧抬腿", "蚌式开合", "hip abduction", "clamshell", "side leg raise"],
+      "primary": ["gluteus_medius", "gluteus_minimus"],
+      "synergist": ["piriformis", "gluteus_maximus"],
+      "stabilizer": ["quadratus_lumborum", "obliques"],
+      "bone_ref": ["pelvis", "femur"],
+      "motion_case_ids": ["hip_out_and_back", "bent_knee_fan", "two_leg_open_close", "lateral_arm_leg"]
+    }
+  }
+}

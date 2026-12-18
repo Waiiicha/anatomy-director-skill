@@ -1,0 +1,49 @@
+/* Clean UI override for the muscle-motion replay iframe when directed in clean_ui mode. */
+body.director-clean-ui {
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.director-clean-ui .workspace-sidebar,
+body.director-clean-ui .inspector,
+body.director-clean-ui .sequence,
+body.director-clean-ui .scene-top,
+body.director-clean-ui .scene-caption,
+body.director-clean-ui #surfaceStage,
+body.director-clean-ui #statusNotice,
+body.director-clean-ui .status-bar {
+  display: none !important;
+}
+
+body.director-clean-ui .motion-workspace {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  grid-template-rows: 1fr !important;
+}
+
+body.director-clean-ui .scene-column {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: block !important;
+  grid-template-rows: 1fr !important;
+}
+
+body.director-clean-ui #bodyView {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+body.director-clean-ui #bodyView > canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
